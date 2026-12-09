@@ -17,15 +17,6 @@ classificador_aec/
 └── README.md
 ```
 
-## Setup local
-```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.deploy.txt
-# ou: make install
-```
-
-
 ### 1. Rodar a API (não precisa de dados)
 ```bash
 git clone https://github.com/Talen400/classificador_aec.git
@@ -44,7 +35,7 @@ Resultado esperado: `{"status":"ok","model_loaded":true,...}`. A documentação 
 ### 2. Rodar com Docker (alternativa)
 ```bash
 make docker-up      # sobe o container "news-classifier" na porta 8000
-make docker-down    # derruba
+make docker-down    # derrubar
 ```
 
 ### 3. Rodar os testes
