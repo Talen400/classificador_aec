@@ -8,3 +8,4 @@ mistakes/
 docs/
 .env
 .DS_Store
+*.swp
