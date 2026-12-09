@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+*.ipynb_checkpoints
+.git
+.env
+.DS_Store
+articles.csv
+notebooks/
+reports/
+docs/
+tests/
+mistakes/
+estudo.md
+requirements.txt
+*.md
+!README.md
