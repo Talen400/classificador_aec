@@ -131,3 +131,11 @@ Fonte: `reports/metrics.md` (gerado por `src/train.py`).
 - `make docker-up` / `make docker-down`
 - `make run` — API local
 - `make clean` / `make fclean` / `make re`
+
+## Testando a API
+
+Com a API no ar (`make run` ou `make docker-up`), abra a documentação interativa:
+http://localhost:8000/docs
+
+Em `POST /v1/classify`, clique em "Try it out", edite o JSON e em "Execute".
+Para ver qual modelo está carregado, use `GET /v1/model`.
