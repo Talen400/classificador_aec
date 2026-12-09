@@ -15,6 +15,7 @@ docker-up:
 docker-down:
 	docker compose down --remove-orphans
 
+install:
 	$(PIP) install -r requirements.deploy.txt
 
 install-dev:
