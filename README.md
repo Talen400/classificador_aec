@@ -21,7 +21,7 @@ classificador_aec/
 ```bash
 git clone https://github.com/Talen400/classificador_aec.git
 cd classificador_aec
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 make install
 make run
