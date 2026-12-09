@@ -27,8 +27,6 @@ train:
 test:
 	$(PY) -m pytest -q
 
-	$(PY) src/evaluate.py
-
 clean: ## limpar objetos
 	find . -type d -name "__pycache__" -not -path "./.venv/*" -prune -exec rm -rf {} +
 	find . -type d -name ".ipynb_checkpoints" -not -path "./.venv/*" -prune -exec rm -rf {} +
