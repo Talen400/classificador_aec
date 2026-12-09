@@ -4,7 +4,7 @@ MVP para classificar notícias (Folha/UOL) por categoria, com EDA, baseline e AP
 
 ## Estrutura
 ```text
-case_aec/
+classificador_aec/
 ├── app/            # API FastAPI (main.py)
 ├── src/            # train.py (reproduz o treino) e utilitários
 ├── models/         # baseline.joblib + metadata.json
@@ -25,32 +25,42 @@ pip install -r requirements.deploy.txt
 # ou: make install
 ```
 
-## Treino (reproduzível)
+
+### 1. Rodar a API (não precisa de dados)
 ```bash
-.venv/bin/python src/train.py
-```
-Gera `models/baseline.joblib`, `models/metadata.json` e `reports/metrics.md`.
-
-- Entrada: `title + " " + text` (strip; nulos viram string vazia)
-- Alvo: `category`
-- Split: temporal (quantil 0.8 por `date`; corte 2017-01-09)
-- Deduplicação por `title` antes do split
-- Categorias com < 500 exemplos no treino agrupadas em `outros`
-- Pipeline: `TfidfVectorizer(ngram_range=(1,2), min_df=2, sublinear_tf=True, max_features=200000)` + `LogisticRegression(C=1.0, class_weight="balanced", max_iter=1000, random_state=42)`
-
-## API
-
-### Rodar local
-```bash
+git clone https://github.com/Talen400/classificador_aec.git
+cd classificador_aec
+python -m venv .venv
+source .venv/bin/activate
+make install
 make run
-# ou: .venv/bin/uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+Em outro terminal:
+```bash
+curl http://localhost:8000/health
+```
+Resultado esperado: `{"status":"ok","model_loaded":true,...}`. A documentação interativa fica em http://localhost:8000/docs.
+
+### 2. Rodar com Docker (alternativa)
+```bash
+make docker-up      # sobe o container "news-classifier" na porta 8000
+make docker-down    # derruba
 ```
 
-### Rodar com Docker
+### 3. Rodar os testes
 ```bash
-make docker-up
-# ou: make docker-build && docker run --rm -p 8000:8000 news-classifier
+pip install -r requirements.txt     # inclui pytest e httpx
+make test
 ```
+
+### 4. Refazer o treino e rodar os notebooks (precisa do dataset)
+O `articles.csv` (~500 MB) não está no repositório.
+```bash
+python src/download_data.py          # baixa do Kaggle e imprime o caminho
+cp <caminho impresso>/articles.csv . # copiar para a raiz do projeto
+make train
+```
+O `make train` reproduz o treino e confere as métricas (acurácia 0.806, F1 macro 0.615, F1 ponderado 0.813). Se alguma divergir, ele termina com `MISMATCH`. Ele sobrescreve `models/` com o modelo regerado.
 
 ### Endpoints
 
@@ -127,9 +137,11 @@ Fonte: `reports/metrics.md` (gerado por `src/train.py`).
 - Stop words
 
 ## Makefile
+- `make install` / `make install-dev` — dependências (API / desenvolvimento)
+- `make run` — API local
+- `make train` / `make test` — refaz o modelo / roda os testes
 - `make all` / `make docker-build` — build da imagem
 - `make docker-up` / `make docker-down`
-- `make run` — API local
 - `make clean` / `make fclean` / `make re`
 
 ## Testando a API

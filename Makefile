@@ -15,8 +15,10 @@ docker-up:
 docker-down:
 	docker compose down --remove-orphans
 
-install:
 	$(PIP) install -r requirements.deploy.txt
+
+install-dev:
+	$(PIP) install -r requirements.txt
 
 run:
 	.venv/bin/uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
