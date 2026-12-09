@@ -2,7 +2,7 @@ IMAGE = news-classifier
 PY = .venv/bin/python
 PIP = .venv/bin/pip
 
-.PHONY: all clean fclean re install run docker-build docker-up docker-down train test evaluate
+.PHONY: all clean fclean re install run docker-build docker-up docker-down train test
 
 all: docker-build ## buildar tudo
 
@@ -27,7 +27,6 @@ train:
 test:
 	$(PY) -m pytest -q
 
-evaluate:
 	$(PY) src/evaluate.py
 
 clean: ## limpar objetos
