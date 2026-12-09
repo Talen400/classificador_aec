@@ -47,6 +47,7 @@ make test
 ### 4. Refazer o treino e rodar os notebooks (precisa do dataset)
 O `articles.csv` (~500 MB) não está no repositório.
 ```bash
+pip install -r requirements.txt      # Inclui o kragglehub
 python src/download_data.py          # baixa do Kaggle e imprime o caminho
 cp <caminho impresso>/articles.csv . # copiar para a raiz do projeto
 make train
